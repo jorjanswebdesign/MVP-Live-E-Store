@@ -7,7 +7,7 @@ export default function Home(){
   supabase.auth.getUser().then(({data})=>setUser(data.user));
   supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)})},[])
  const total=cart.reduce((s,i)=>s+i.price,0)
- async function google(){await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/auth/callback'}})}
+ async function google(){await supabase.auth.signInWithOAuth({provider:'google',options:{queryParams:{prompt:'select_account'},redirectTo:location.origin+'/auth/callback'}})}
  async function checkout(){if(!cart.length)return alert('Add to basket muna');
    await supabase.from('mvp_orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
    alert('Order placed! COD Total ₱'+total);setCart([])}
@@ -29,4 +29,5 @@ export default function Home(){
   </main>
   <nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='#shop'>🛍️<br/>Shop</a><a href='/live'>🔴<br/>Live</a><a href='/admin'>⚙️<br/>Admin</a></nav>
  </div>}
+
 

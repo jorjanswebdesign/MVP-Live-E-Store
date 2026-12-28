@@ -3,8 +3,7 @@ import {supabase} from '../../lib/supabase';
 export default function Login(){
   async function google(){
     await supabase.auth.signInWithOAuth({
-      provider:'google',
-      options:{redirectTo: window.location.origin + '/auth/callback'}
+      provider:'google',options:{queryParams:{prompt:'select_account'},redirectTo: window.location.origin + '/auth/callback'}
     });
   }
   return <main className='wrap'>
@@ -17,3 +16,4 @@ export default function Login(){
     </div>
   </main>
 }
+
