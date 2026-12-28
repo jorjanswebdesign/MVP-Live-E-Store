@@ -1,35 +1,67 @@
-﻿'use client'
-import {useEffect,useState} from 'react';import {supabase,PRODUCTS} from '../lib/supabase'
+﻿'use client';
+import {useEffect,useState} from 'react';
+import {supabase,PRODUCTS} from '../lib/supabase';
 export default function Home(){
- const [theme,setTheme]=useState('premium');const [cart,setCart]=useState([]);const [user,setUser]=useState(null);const [products,setProducts]=useState(PRODUCTS)
- useEffect(()=>{document.documentElement.dataset.theme=theme==='senior'?'senior':'';localStorage.setItem('eyeberry-theme',theme)},[theme])
- useEffect(()=>{const t=localStorage.getItem('eyeberry-theme');if(t)setTheme(t);
-  supabase.auth.getUser().then(({data})=>setUser(data.user));
-  supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)})},[])
- const total=cart.reduce((s,i)=>s+i.price,0)
- async function google(){await supabase.auth.signInWithOAuth({provider:'google',options:{queryParams:{prompt:'select_account'},redirectTo:location.origin+'/auth/callback'}})}
- async function checkout(){if(!cart.length)return alert('Add to basket muna');
-   await supabase.from('mvp_orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
-   alert('Order placed! COD Total ₱'+total);setCart([])}
- return <div>
-  <header className='header'><div className='logo'>Eyeberry <span>GOLD</span></div>
-  <button className='toggle' onClick={()=>setTheme(theme==='premium'?'senior':'premium')}>{theme==='premium'?'👴 Senior Mode':'🫐 Premium Mode'}</button></header>
-  <main className='wrap'>
-   <div style={{display:'flex',justifyContent:'space-between',marginTop:12}}><b>Hi, Ka-Eyeberry! 👋</b>
-   {user?<span>{user.email}</span>:<button onClick={google}>Sign in with Google</button>}</div>
-   <section className='hero'><span className='live'>● LIVE SELLING</span><h1>Klaro ang Paningin,</h1><p>with Lutein, Bilberry & Eyebright</p>
-   <p>Para sa mas malinaw na paningin araw-araw.</p><a className='btn gold' href='#shop'>Shop Now →</a></section>
-   <h2 id='shop'>Best Sellers</h2><div className='grid'>
-   {products.map(p=><div className='card' key={p.id}><div style={{fontSize:52,textAlign:'center'}}>🫐</div><b>{p.name}</b><p>{p.capsules} Capsules</p>
-   <div className='price'>₱{p.price}</div><s>₱{p.compare_price}</s>
-   <button className='btn' onClick={()=>setCart([...cart,p])}>Add to Basket</button></div>)}
-   </div>
-   <section className='card' style={{marginTop:16}}><h3>Basket ({cart.length})</h3>{cart.map((i,x)=><p key={x}>{i.name} {i.capsules}caps - ₱{i.price}</p>)}
-   <h3>Total: ₱{total}</h3><button className='btn' onClick={checkout}>Checkout • COD</button></section>
-  </main>
-  <nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='#shop'>🛍️<br/>Shop</a><a href='/live'>🔴<br/>Live</a><a href='/profile'>👤<br/>Profile</a></nav>
- </div>}
-
-
-
-
+  const [cart,setCart]=useState([]); const [user,setUser]=useState(null);
+  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null);
+  useEffect(()=>{
+    supabase.auth.getUser().then(({data})=>setUser(data.user));
+    supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)});
+    supabase.from('mvp_live_videos').select('*').eq('is_active',true).limit(1).maybeSingle().then(({data})=>setLive(data));
+  },[]);
+  const total=cart.reduce((s,i)=>s+Number(i.price||0),0);
+  async function google(){await supabase.auth.signInWithOAuth({provider:'google',options:{queryParams:{prompt:'select_account'},redirectTo:location.origin+'/auth/callback'}})}
+  async function checkout(){
+    if(!cart.length)return alert('Add to basket muna');
+    const {error}=await supabase.from('mvp_orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
+    alert(error?error.message:'Order placed! COD Total ₱'+total); if(!error)setCart([]);
+  }
+  return <div className='premium'>
+    <header className='p-top'>
+      <a href='/profile' className='p-icon' style={{textDecoration:'none'}}>☰</a>
+      <div className='p-logo'>Eyeberry<small>GOLD with Lutein</small></div>
+      <button className='p-icon' onClick={checkout}>🛒{cart.length>0 && <span className='p-badge'>{cart.length}</span>}</button>
+    </header>
+    <main className='p-wrap'>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+        <b>Hi, Ka-Eyeberry! 👋</b>
+        {user ? <a href='/profile'>{user.email}</a> : <button onClick={google}>Sign in with Google</button>}
+      </div>
+      <section className='p-live' style={{marginTop:12}}>
+        {live ? <video src={live.video_url} autoPlay muted loop playsInline/> : <div className='p-live-empty'>🫐 Eyeberry GOLD</div>}
+        <span className='p-live-tag'>● LIVE</span><span className='p-watch'>👁 1.2K watching</span>
+      </section>
+      <h1 className='p-title'>Klaro ang Paningin,</h1>
+      <p className='p-sub'>with Lutein, Bilberry &amp; Eyebright</p>
+      <p className='p-desc'>Para sa mas malinaw na paningin araw-araw.</p>
+      <a className='p-shop' href='#shop'>Shop Now ›</a>
+      <section className='p-benefits'>
+        <div><span>👁</span>For Eye Health</div><div><span>🍃</span>With Lutein</div>
+        <div><span>🫐</span>Bilberry</div><div><span>🌿</span>Eyebright</div>
+      </section>
+      <div className='p-head' id='shop'><h2>Best Sellers</h2><a href='#shop'>See All ›</a></div>
+      <section className='p-grid'>
+        {products.map(p=><div className='p-card' key={p.id}>
+          <div className='p-img'>{p.image_url ? <img src={p.image_url} alt={p.name}/> : <>Eyeberry<br/>GOLD</>}</div>
+          <span className='p-best'>BEST SELLER</span>
+          <h3>{p.name}</h3><p>{p.capsules} Capsules</p>
+          <div className='p-price'>₱{p.price}</div>
+          {p.capsules ? <p>₱{Math.round(p.price/p.capsules)} / capsule</p> : null}
+          <button className='p-add' onClick={()=>setCart([...cart,p])}>🛒 Add to Basket</button>
+        </div>)}
+      </section>
+      <section className='card' style={{marginTop:16}}>
+        <h3>Basket ({cart.length})</h3>
+        {cart.map((i,x)=><p key={x}>{i.name} {i.capsules}caps - ₱{i.price}</p>)}
+        <h3>Total: ₱{total}</h3>
+        <button className='btn' onClick={checkout}>Checkout • COD</button>
+      </section>
+    </main>
+    <nav className='p-bottom'>
+      <a className='active' href='/'>🏠<br/>Home</a>
+      <a href='#shop'>🛍️<br/>Shop</a>
+      <a href='/live'>📡<br/>Live Selling</a>
+      <a href='/profile'>👤<br/>Account</a>
+    </nav>
+  </div>
+}
