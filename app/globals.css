@@ -54,3 +54,21 @@ body{background:#fff;color:#071A4A}
 .p-bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #E6EEF9;display:flex;justify-content:space-around;padding:10px 4px;z-index:20}
 .p-bottom a{color:#071A4A;text-decoration:none;text-align:center;font-size:13px;font-weight:700}
 .p-bottom a.active{background:#EAF2FF;border-radius:12px;padding:4px 14px}
+
+/* CMS ADMIN UI */
+.admin-wrap{max-width:480px;margin:auto;padding:18px 16px 40px;background:#F4F8FF;min-height:100dvh}
+.admin-head{background:linear-gradient(135deg,#071A4A,#1E88E5);color:#fff;border-radius:22px;padding:22px;margin-bottom:14px}
+.admin-head h1{margin:0;font-size:30px}.admin-head p{opacity:.9}
+.admin-card{background:#fff;border:1px solid #DCE8FF;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(7,26,74,.08)}
+.admin-input{width:100%;padding:14px;border:2px solid #DCE8FF;border-radius:14px;margin:8px 0}
+.admin-btn{width:100%;padding:16px;border:0;border-radius:999px;background:#0B2A6B;color:#fff;font-weight:900;font-size:17px;cursor:pointer}
+.admin-btn:disabled{opacity:.65;cursor:wait}
+.upload-box{border:2px dashed #1456D9;border-radius:16px;padding:18px;text-align:center;background:#EEF5FF;margin:10px 0}
+.spinner{width:54px;height:54px;margin:14px auto;border:6px solid #DCE8FF;border-top-color:#1456D9;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:16px;background:#E6EEF9;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress-bar{height:100%;background:linear-gradient(90deg,#1456D9,#1E88E5,#D4AF37);border-radius:999px;transition:width .25s}
+.dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.admin-video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9;object-fit:cover}
+.active-tag{background:#FF1744;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900}

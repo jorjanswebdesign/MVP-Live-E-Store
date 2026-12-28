@@ -3,9 +3,14 @@ import {redirect} from 'next/navigation';
 import LiveUpload from './LiveUpload';
 export default function A(){
   if(!cookies().get('admin')) redirect('/admin/login');
-  return <main className='wrap'><h1>Eyeberry CMS Admin</h1>
+  return <main className='admin-wrap'>
+    <header className='admin-head'>
+      <h1>Eyeberry CMS Admin</h1>
+      <p>Live selling, products, and orders</p>
+      <a href='/live' style={{color:'#FFD54F',fontWeight:900}}>View Live Page ›</a>
+    </header>
     <LiveUpload/>
-    <div className='card'><h3>Products</h3><p>Add/Edit in Supabase: mvp_products</p></div>
-    <div className='card'><h3>Orders</h3><p>View in Supabase: mvp_orders</p></div>
+    <section className='admin-card'><h2>🫐 Products</h2><p>Add/Edit in Supabase: <b>mvp_products</b></p></section>
+    <section className='admin-card'><h2>🧾 Orders</h2><p>View in Supabase: <b>mvp_orders</b></p></section>
   </main>
 }
