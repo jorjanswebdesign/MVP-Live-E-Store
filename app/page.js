@@ -27,7 +27,8 @@ export default function Home(){
    <section className='card' style={{marginTop:16}}><h3>Basket ({cart.length})</h3>{cart.map((i,x)=><p key={x}>{i.name} {i.capsules}caps - ₱{i.price}</p>)}
    <h3>Total: ₱{total}</h3><button className='btn' onClick={checkout}>Checkout • COD</button></section>
   </main>
-  <nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='#shop'>🛍️<br/>Shop</a><a href='/live'>🔴<br/>Live</a><a href='/admin'>⚙️<br/>Admin</a></nav>
+  <nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='#shop'>🛍️<br/>Shop</a><a href='/live'>🔴<br/>Live</a><a href='/profile'>👤<br/>Profile</a></nav>
  </div>}
+
 
 
