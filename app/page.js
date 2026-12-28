@@ -1,15 +1,15 @@
-'use client'
+﻿'use client'
 import {useEffect,useState} from 'react';import {supabase,PRODUCTS} from '../lib/supabase'
 export default function Home(){
  const [theme,setTheme]=useState('premium');const [cart,setCart]=useState([]);const [user,setUser]=useState(null);const [products,setProducts]=useState(PRODUCTS)
  useEffect(()=>{document.documentElement.dataset.theme=theme==='senior'?'senior':'';localStorage.setItem('eyeberry-theme',theme)},[theme])
  useEffect(()=>{const t=localStorage.getItem('eyeberry-theme');if(t)setTheme(t);
   supabase.auth.getUser().then(({data})=>setUser(data.user));
-  supabase.from('products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)})},[])
+  supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)})},[])
  const total=cart.reduce((s,i)=>s+i.price,0)
  async function google(){await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/auth/callback'}})}
  async function checkout(){if(!cart.length)return alert('Add to basket muna');
-   await supabase.from('orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
+   await supabase.from('mvp_orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
    alert('Order placed! COD Total ₱'+total);setCart([])}
  return <div>
   <header className='header'><div className='logo'>Eyeberry <span>GOLD</span></div>
@@ -27,5 +27,6 @@ export default function Home(){
    <section className='card' style={{marginTop:16}}><h3>Basket ({cart.length})</h3>{cart.map((i,x)=><p key={x}>{i.name} {i.capsules}caps - ₱{i.price}</p>)}
    <h3>Total: ₱{total}</h3><button className='btn' onClick={checkout}>Checkout • COD</button></section>
   </main>
-  <nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='#shop'>🛍️<br/>Shop</a><a href='/'>🔴<br/>Live</a><a href='/admin'>⚙️<br/>Admin</a></nav>
+  <nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='#shop'>🛍️<br/>Shop</a><a href='/live'>🔴<br/>Live</a><a href='/admin'>⚙️<br/>Admin</a></nav>
  </div>}
+

@@ -2,12 +2,11 @@
 import {useEffect,useState} from 'react';
 import {supabase} from '../../../lib/supabase';
 export default function Callback(){
-  const [msg,setMsg]=useState('Logging you in...');
-  useEffect(()=>{ (async()=>{
-    const {data,error}=await supabase.auth.getSession();
-    if(error){setMsg(error.message);return;}
-    if(data.session){window.location.href='/';}
-    else{setMsg('No session. Go back to /login');}
-  })(); },[]);
+  const [msg,setMsg]=useState('Signing in...');
+  useEffect(()=>{(async()=>{
+    const code=new URLSearchParams(location.search).get('code');
+    if(code){const {error}=await supabase.auth.exchangeCodeForSession(code); if(error){setMsg(error.message);return;}}
+    location.href='/';
+  })()},[]);
   return <main className='wrap'><div className='card'><p>{msg}</p></div></main>
 }
