@@ -6,10 +6,10 @@ export default function Live(){
   const [muted,setMuted]=useState(true); const mutedRef=useRef(true); const ref=useRef(null); function enableAudio(){mutedRef.current=false;setMuted(false);const v=ref.current;if(v){v.muted=false;v.volume=1;v.play().catch(()=>{});}}
   useEffect(()=>{(async()=>{
     let {data}=await supabase.from('mvp_live_videos').select('*')
-      .eq('is_active',true).order('created_at',{ascending:true}).limit(3);
+      .eq('is_active',true).order('created_at',{ascending:true}).limit(10);
     if(!data?.length){
       const r=await supabase.from('mvp_live_videos').select('*')
-        .order('created_at',{ascending:false}).limit(3);
+        .order('created_at',{ascending:false}).limit(10);
       data=r.data;
     }
     setVideos([...(data||[])].sort(()=>Math.random()-0.5));
@@ -46,5 +46,6 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 

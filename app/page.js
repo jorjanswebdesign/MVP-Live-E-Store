@@ -3,11 +3,11 @@ import {useEffect,useRef,useState} from 'react';
 import {supabase,PRODUCTS} from '../lib/supabase';
 export default function Home(){
   const [cart,setCart]=useState([]); const [user,setUser]=useState(null);
-  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null); const [preview,setPreview]=useState(false); const [logo,setLogo]=useState(0); const [sound,setSound]=useState(false); const liveRef=useRef(null); const LOGOS=['https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/Kidney-care%20(1).png?raw=true'];
-  useEffect(()=>{const t=setInterval(()=>setLogo(v=>(v+1)%3),8000);return ()=>clearInterval(t)},[]); useEffect(()=>{ setPreview(new URLSearchParams(location.search).get('admin_preview')==='1');
+  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null); const [videos,setVideos]=useState([]); const [vIndex,setVIndex]=useState(0); const [preview,setPreview]=useState(false); const [logo,setLogo]=useState(0); const [sound,setSound]=useState(false); const liveRef=useRef(null); const LOGOS=['https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/Kidney-care%20(1).png?raw=true'];
+  useEffect(()=>{if(videos.length)setLive(videos[vIndex%videos.length])},[vIndex,videos]); useEffect(()=>{const v=liveRef.current;if(v){v.muted=!sound;v.volume=1;v.play().catch(()=>{});}},[live,sound]); useEffect(()=>{const t=setInterval(()=>setLogo(v=>(v+1)%3),8000);return ()=>clearInterval(t)},[]); useEffect(()=>{ setPreview(new URLSearchParams(location.search).get('admin_preview')==='1');
     supabase.auth.getUser().then(({data})=>setUser(data.user));
     supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)});
-    supabase.from('mvp_live_videos').select('*').eq('is_active',true).limit(3).then(({data})=>{if(data?.length)setLive(data[Math.floor(Math.random()*data.length)])});
+    supabase.from('mvp_live_videos').select('*').eq('is_active',true).limit(10).then(({data})=>{const s=[...(data||[])].sort(()=>Math.random()-0.5);setVideos(s);setLive(s[0]||null)});
   },[]);
   const total=cart.reduce((s,i)=>s+Number(i.price||0),0);
   async function google(){await supabase.auth.signInWithOAuth({provider:'google',options:{queryParams:{prompt:'select_account'},redirectTo:location.origin+'/auth/callback'}})}
@@ -35,8 +35,8 @@ export default function Home(){
         {user ? <a href='/profile'>{user.email}</a> : <button onClick={google}>Sign in with Google</button>}
       </div>
       <section className='p-live' style={{marginTop:12}}>
-        {live ? <><video ref={liveRef} src={live.video_url} autoPlay muted loop playsInline style={{width:'100%',height:'100%',objectFit:'cover'}}/><button onClick={()=>{const v=liveRef.current;if(v){v.muted=sound;v.volume=1;v.play().catch(()=>{});}setSound(!sound);}} style={{position:'absolute',bottom:12,right:12,background:'#FF1744',color:'#fff',border:0,padding:'10px 14px',borderRadius:999,fontWeight:900,zIndex:5}}>{sound?'🔊 Sound is ON':'🔇 Sound ON'}</button></> : <div className='p-live-empty'>🫐 Eyeberry GOLD</div>}
-        <span className='p-live-tag'>● LIVE</span><span className='p-watch'>👁 1.2K watching</span>
+        {live ? <><video key={live.id} ref={liveRef} src={live.video_url} autoPlay muted playsInline onEnded={()=>setVIndex(i=>i+1)} style={{width:'100%',height:'100%',objectFit:'cover'}}/><button onClick={()=>{const v=liveRef.current;if(v){v.muted=sound;v.volume=1;v.play().catch(()=>{});}setSound(!sound);}} style={{position:'absolute',bottom:12,right:12,background:'#FF1744',color:'#fff',border:0,padding:'10px 14px',borderRadius:999,fontWeight:900,zIndex:5}}>{sound?'🔊 Sound is ON':'🔇 Sound ON'}</button></> : <div className='p-live-empty'>🫐 Eyeberry GOLD</div>}
+        <span className='p-live-tag'>● LIVE</span><span className='p-watch'>👁 1.2K watching {videos.length>1 ? (vIndex%videos.length)+1+'/'+videos.length : ''}</span>
       </section>
       <h1 className='p-title'>Klaro ang Paningin,</h1>
       <p className='p-sub'>with Lutein, Bilberry &amp; Eyebright</p>
@@ -80,6 +80,7 @@ export default function Home(){
     </nav>}
   </div>
 }
+
 
 
 
