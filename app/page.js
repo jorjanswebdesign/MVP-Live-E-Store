@@ -26,7 +26,7 @@ export default function Home(){
     </div>}
     <header className='p-top'>
       <a href='/profile' className='p-icon' style={{textDecoration:'none'}}>☰</a>
-      <img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true' alt='Eyeberry Gold' style={{height:52,width:'auto',objectFit:'contain'}}/>
+      <img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true' alt='Eyeberry Gold' style={{height:92,width:'auto',objectFit:'contain'}}/>
       <button className='p-icon' onClick={checkout}>🛒{cart.length>0 && <span className='p-badge'>{cart.length}</span>}</button>
     </header>
     <main className='p-wrap'>
@@ -78,5 +78,6 @@ export default function Home(){
     </nav>}
   </div>
 }
+
 
 
