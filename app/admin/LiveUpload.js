@@ -57,8 +57,9 @@ export default function LiveUpload(){
     {videos.map(v=><div key={v.id} style={{marginTop:16}}>
       {v.is_active && <span className='active-tag'>● ACTIVE LIVE</span>}
       <h3>{v.title}</h3>
-      <video className='admin-video' src={v.video_url} controls muted loop playsInline/>
+      <div style={{position:'relative'}}><video className='admin-video' src={v.video_url} autoPlay muted loop playsInline controls preload='auto'/><span style={{position:'absolute',top:10,left:10,background:'#FF1744',color:'#fff',padding:'5px 12px',borderRadius:999,fontWeight:900}}>● LIVE</span></div>
     </div>)}
   </section>
 }
+
 
