@@ -2,6 +2,7 @@
 import {redirect} from 'next/navigation';
 import LiveUpload from './LiveUpload';
 import ProductUpload from './ProductUpload';
+import OrdersAdmin from './OrdersAdmin';
 export default function A(){
   if(!cookies().get('admin')) redirect('/admin/login');
   return <main className='admin-wrap'>
@@ -10,9 +11,10 @@ export default function A(){
       <p>Live selling, products, and orders</p>
       <a href='/live' style={{color:'#FFD54F',fontWeight:900}}>View Live Page ›</a>
     </header>
-    <LiveUpload/><ProductUpload/>
+    <div id='live'><LiveUpload/></div><ProductUpload/><OrdersAdmin/>
     
     <section className='admin-card'><h2>🧾 Orders</h2><p>View in Supabase: <b>mvp_orders</b></p></section>
-  </main>
+  <nav className='admin-bottom'><a href='/admin'>🏠<br/>Dashboard</a><a href='#live'>🔴<br/>Live</a><a href='#products'>🫐<br/>Products</a><a href='#orders'>🧾<br/>Orders</a><a href='/'>👁<br/>View Store</a></nav></main>
 }
+
 
