@@ -14,8 +14,9 @@ export default function A(){
     <div id='live'><LiveUpload/></div><ProductUpload/><OrdersAdmin/>
     
     <section className='admin-card'><h2>🧾 Orders</h2><p>View in Supabase: <b>mvp_orders</b></p></section>
-  <nav className='admin-bottom'><a href='/admin'>🏠<br/>Dashboard</a><a href='#live'>🔴<br/>Live</a><a href='#products'>🫐<br/>Products</a><a href='#orders'>🧾<br/>Orders</a><a href='/' target='_blank' rel='noreferrer'>👁<br/>View Store</a></nav></main>
+  <nav className='admin-bottom'><a href='/admin'>🏠<br/>Dashboard</a><a href='#live'>🔴<br/>Live</a><a href='#products'>🫐<br/>Products</a><a href='#orders'>🧾<br/>Orders</a><a href='/?admin_preview=1'>👁<br/>View Store</a></nav></main>
 }
+
 
 
 

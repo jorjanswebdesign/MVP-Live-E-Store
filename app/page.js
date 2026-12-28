@@ -3,8 +3,8 @@ import {useEffect,useState} from 'react';
 import {supabase,PRODUCTS} from '../lib/supabase';
 export default function Home(){
   const [cart,setCart]=useState([]); const [user,setUser]=useState(null);
-  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null);
-  useEffect(()=>{
+  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null); const [preview,setPreview]=useState(false);
+  useEffect(()=>{ setPreview(new URLSearchParams(location.search).get('admin_preview')==='1');
     supabase.auth.getUser().then(({data})=>setUser(data.user));
     supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)});
     supabase.from('mvp_live_videos').select('*').eq('is_active',true).limit(1).maybeSingle().then(({data})=>setLive(data));
@@ -16,7 +16,14 @@ export default function Home(){
     const {error}=await supabase.from('mvp_orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
     alert(error?error.message:'Order placed! COD Total ₱'+total); if(!error)setCart([]);
   }
-  return <div className='premium'>
+  return <div className='premium' onClickCapture={e=>{
+      if(!preview) return;
+      if(e.target.closest('.admin-bottom')) return;
+      e.preventDefault(); e.stopPropagation();
+    }}>
+    {preview && <div style={{background:'#FF1744',color:'#fff',textAlign:'center',padding:10,fontWeight:900,position:'sticky',top:0,zIndex:40}}>
+      👁 ADMIN PREVIEW MODE - Customer buttons locked
+    </div>}
     <header className='p-top'>
       <a href='/profile' className='p-icon' style={{textDecoration:'none'}}>☰</a>
       <div className='p-logo'>Eyeberry<small>GOLD with Lutein</small></div>
@@ -57,11 +64,18 @@ export default function Home(){
         <button className='btn' onClick={checkout}>Checkout • COD</button>
       </section>
     </main>
-    <nav className='p-bottom'>
+    {preview ? <nav className='admin-bottom'>
+      <a href='/admin'>🏠<br/>Dashboard</a>
+      <a href='/admin#live'>🔴<br/>Live</a>
+      <a href='/admin#products'>🫐<br/>Products</a>
+      <a href='/admin#orders'>🧾<br/>Orders</a>
+      <a href='/?admin_preview=1'>👁<br/>View Store</a>
+    </nav> : <nav className='p-bottom'>
       <a className='active' href='/'>🏠<br/>Home</a>
       <a href='#shop'>🛍️<br/>Shop</a>
       <a href='/live'>📡<br/>Live Selling</a>
       <a href='/profile'>👤<br/>Account</a>
-    </nav>
+    </nav>}
   </div>
 }
+
