@@ -8,20 +8,29 @@ export default function LiveUpload(){
   useEffect(()=>{load()},[]);
   function upload(e){
     e.preventDefault(); if(!file)return setMsg('Select a video first');
-    setUploading(true); setProgress(0); setMsg('Uploading, do not close');
-    const fd=new FormData(); fd.append('file',file); fd.append('title',title);
+    setUploading(true); setProgress(0); setMsg('Uploading direct to Supabase, do not close');
+    const ext=(file.name.split('.').pop()||'mp4').toLowerCase();
+    const path='live-'+Date.now()+'.'+ext;
+    const base=process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const anon=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const xhr=new XMLHttpRequest();
-    xhr.open('POST','/api/admin/live');
+    xhr.open('POST',base+'/storage/v1/object/mvp-live-videos/'+path);
+    xhr.setRequestHeader('apikey',anon);
+    xhr.setRequestHeader('Authorization','Bearer '+anon);
+    xhr.setRequestHeader('Content-Type',file.type||'video/mp4');
+    xhr.setRequestHeader('x-upsert','false');
     xhr.upload.onprogress=(ev)=>{if(ev.lengthComputable)setProgress(Math.round(ev.loaded/ev.total*100))};
-    xhr.onload=()=>{
-      setUploading(false);
-      try{const d=JSON.parse(xhr.responseText);
-        setMsg(xhr.status<300?'✅ Uploaded and set as ACTIVE live loop. Open /live':'Error: '+d.error);
-      }catch{setMsg('Upload failed: '+xhr.status)}
-      setProgress(100); load();
+    xhr.onload=async()=>{
+      if(xhr.status>=300){setUploading(false);setMsg('Storage error '+xhr.status+': '+xhr.responseText);return;}
+      setMsg('Saving as active live loop...');
+      const video_url=base+'/storage/v1/object/public/mvp-live-videos/'+path;
+      const r=await fetch('/api/admin/live',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({title,video_url,storage_path:path})});
+      const d=await r.json(); setUploading(false); setProgress(100);
+      setMsg(r.ok?'✅ Uploaded and set as ACTIVE live loop. Open /live':'Error: '+d.error); load();
     };
-    xhr.onerror=()=>{setUploading(false); setMsg('Network error. Try smaller MP4.');};
-    xhr.send(fd);
+    xhr.onerror=()=>{setUploading(false);setMsg('Network error. Check Supabase URL/anon key in Vercel ENV.')};
+    xhr.send(file);
   }
   return <section className='admin-card'>
     <h2>🔴 Live Video Upload (Loop)</h2>
@@ -52,3 +61,4 @@ export default function LiveUpload(){
     </div>)}
   </section>
 }
+
