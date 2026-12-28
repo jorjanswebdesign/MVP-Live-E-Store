@@ -1,7 +1,6 @@
 ﻿'use client';
 import {useEffect,useState} from 'react';
 import {supabase} from '../../lib/supabase';
-import CustomerMenu from '../components/CustomerMenu';
 export default function Profile(){
   const [user,setUser]=useState(null); const [form,setForm]=useState({full_name:'',phone:'',address:'',avatar_url:''}); const [msg,setMsg]=useState('');
   useEffect(()=>{(async()=>{
@@ -25,7 +24,7 @@ export default function Profile(){
   }
   if(!user)return <main className='wrap'><p>Loading...</p></main>;
   return <main className='wrap'>
-    <div style={{display:'flex',alignItems:'center',gap:12}}><CustomerMenu/><h1>My Profile</h1></div>
+    <div style={{display:'flex',alignItems:'center',gap:12}}><h1>My Profile</h1></div>
     <form className='card' onSubmit={save} style={{display:'grid',gap:12}}>
       <div style={{textAlign:'center'}}>
         {form.avatar_url ? <img src={form.avatar_url} style={{width:120,height:120,borderRadius:'50%',objectFit:'cover'}}/> : <div style={{fontSize:72}}>👤</div>}
@@ -36,6 +35,6 @@ export default function Profile(){
       <label>Phone<input value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder='09xxxxxxxxx' style={{width:'100%',padding:12}}/></label>
       <label>Address<textarea value={form.address} onChange={e=>setForm({...form,address:e.target.value})} style={{width:'100%',padding:12}}/></label>
       <button style={{padding:14}}>Save Profile</button><p>{msg}</p>
-    </form>
-  </main>
+    </form><nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='/#shop'>🛍️<br/>Shop</a><a href='/live'>🔴<br/>Live</a><a href='/profile'>👤<br/>Profile</a></nav></main>
 }
+
