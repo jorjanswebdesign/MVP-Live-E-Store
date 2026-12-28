@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {supabase} from '../../lib/supabase';
 export default function Live(){
   const [videos,setVideos]=useState([]); const [products,setProducts]=useState([]); const [index,setIndex]=useState(0);
-  const [muted,setMuted]=useState(true); const mutedRef=useRef(true); const ref=useRef(null); useEffect(()=>{
+  const [muted,setMuted]=useState(true); const [basket,setBasket]=useState(0); const [flying,setFlying]=useState(null); const [catching,setCatching]=useState(false); const mutedRef=useRef(true); const ref=useRef(null); useEffect(()=>{
     const t=setInterval(()=>{
       const el=scrollRef.current; if(!el)return;
       const max=el.scrollWidth-el.clientWidth;
@@ -31,10 +31,12 @@ export default function Live(){
   },[index,videos]);
   const current=videos[index];
   async function buy(p){
+    setFlying(p.image_url||'');
+    setTimeout(()=>{setCatching(true);setBasket(b=>b+1);},720);
+    setTimeout(()=>{setFlying(null);setCatching(false);},900);
     const {data}=await supabase.auth.getUser();
-    const {error}=await supabase.from('mvp_orders').insert({
+    await supabase.from('mvp_orders').insert({
       user_id:data.user?.id||null,items:[p],total:p.price,payment_method:'COD'});
-    alert(error?error.message:'Order placed! '+p.name+' COD ₱'+p.price);
   }
   return <main className='wrap'>
     <h1>{current?.title||'Live Selling'}</h1>
@@ -48,7 +50,11 @@ export default function Live(){
       {muted && <div style={{position:'absolute',bottom:64,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,.7)',color:'#fff',padding:'10px 16px',borderRadius:999,fontWeight:900,whiteSpace:'nowrap'}}>
         🔇 Muted - tap Sound ON
       </div>}
-    <div className='live-products'><div className='live-scroll'>
+    <div className={catching?'live-basket catch':'live-basket'}>🧺{basket>0 && <span className='live-basket-count'>{basket}</span>}</div>
+      {flying!==null && (flying
+        ? <img className='flying-product' src={flying} alt=''/>
+        : <div className='flying-product' style={{display:'grid',placeItems:'center',fontSize:52}}>🫐</div>)}
+      <div className='live-products'><div className='live-scroll'>
         {products.map(p=>{
           const off=p.compare_price?Math.round((1-p.price/p.compare_price)*100):0;
           return <div className='live-card' key={p.id}>
@@ -73,6 +79,7 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 
 

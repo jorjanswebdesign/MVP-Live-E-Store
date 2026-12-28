@@ -186,3 +186,34 @@ body{background:#fff;color:#071A4A}
 .live-card{max-height:230px;display:flex;flex-direction:column}
 .live-card img{height:96px;flex-shrink:0}
 .live-buy{margin-top:auto;padding:12px;flex-shrink:0}
+
+/* BUY THROW TO BASKET */
+.live-basket{
+  position:absolute;right:14px;bottom:252px;z-index:9;
+  width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#FFF3B0,#FFD54F 55%,#F9A825);
+  display:grid;place-items:center;font-size:30px;
+  box-shadow:0 8px 20px rgba(249,168,37,.55);
+  border:2px solid #FFF8DC;
+}
+.live-basket.catch{animation:basketCatch .55s ease}
+@keyframes basketCatch{
+  0%{transform:scale(1)}35%{transform:scale(1.25) rotate(-8deg)}
+  65%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1)}
+}
+.live-basket-count{
+  position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;
+  border-radius:999px;background:#FF1744;color:#fff;
+  font-size:13px;font-weight:900;display:grid;place-items:center;padding:0 5px;
+}
+.flying-product{
+  position:absolute;left:50%;bottom:120px;z-index:10;
+  width:84px;height:84px;object-fit:contain;border-radius:16px;
+  pointer-events:none;
+  animation:throwToBasket .85s cubic-bezier(.3,-0.2,.6,1) forwards;
+}
+@keyframes throwToBasket{
+  0%{transform:translate(-50%,0) scale(1) rotate(0deg);opacity:1}
+  55%{transform:translate(60%,-190px) scale(.75) rotate(18deg);opacity:1}
+  100%{transform:translate(185%,-118px) scale(.25) rotate(35deg);opacity:0}
+}
