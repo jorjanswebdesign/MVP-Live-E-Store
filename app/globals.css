@@ -180,3 +180,9 @@ body{background:#fff;color:#071A4A}
 /* LIVE NO STARS - MORE ROOM FOR BUY */
 .live-card img{height:102px}
 .live-buy{margin-top:10px;padding:12px}
+
+/* LIVE BUY FULLY VISIBLE */
+.live-products{bottom:10px;max-height:238px}
+.live-card{max-height:230px;display:flex;flex-direction:column}
+.live-card img{height:96px;flex-shrink:0}
+.live-buy{margin-top:auto;padding:12px;flex-shrink:0}
