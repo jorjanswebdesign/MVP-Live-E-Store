@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {supabase} from '../../lib/supabase';
 export default function Live(){
-  const [videos,setVideos]=useState([]); const [index,setIndex]=useState(0);
+  const [videos,setVideos]=useState([]); const [products,setProducts]=useState([]); const [index,setIndex]=useState(0);
   const [muted,setMuted]=useState(true); const mutedRef=useRef(true); const ref=useRef(null); function enableAudio(){mutedRef.current=false;setMuted(false);const v=ref.current;if(v){v.muted=false;v.volume=1;v.play().catch(()=>{});}}
   useEffect(()=>{(async()=>{
     let {data}=await supabase.from('mvp_live_videos').select('*')
@@ -12,7 +12,7 @@ export default function Live(){
         .order('created_at',{ascending:false}).limit(10);
       data=r.data;
     }
-    setVideos([...(data||[])].sort(()=>Math.random()-0.5));
+    setVideos([...(data||[])].sort(()=>Math.random()-0.5)); const pr=await supabase.from('mvp_products').select('*').eq('is_active',true); setProducts(pr.data||[]);
   })()},[]);
   
   useEffect(()=>{
@@ -21,6 +21,12 @@ export default function Live(){
     v.play().catch(()=>{});
   },[index,videos]);
   const current=videos[index];
+  async function buy(p){
+    const {data}=await supabase.auth.getUser();
+    const {error}=await supabase.from('mvp_orders').insert({
+      user_id:data.user?.id||null,items:[p],total:p.price,payment_method:'COD'});
+    alert(error?error.message:'Order placed! '+p.name+' COD ₱'+p.price);
+  }
   return <main className='wrap'>
     <h1>{current?.title||'Live Selling'}</h1>
     {current ? <div style={{position:'relative'}}>
@@ -29,13 +35,25 @@ export default function Live(){
         onEnded={()=>setIndex((index+1)%videos.length)}
         style={{width:'100%',aspectRatio:'9/16',objectFit:'cover',borderRadius:16,background:'#000'}}/>
       <span style={{position:'absolute',top:12,left:12,background:'#FF1744',color:'#fff',padding:'6px 14px',borderRadius:999,fontWeight:900}}>● LIVE</span>
-      <span style={{position:'absolute',top:12,right:12,background:'rgba(0,0,0,.6)',color:'#fff',padding:'6px 12px',borderRadius:999}}>
-        {index+1} / {videos.length}
-      </span>
+      
       {muted && <div style={{position:'absolute',bottom:64,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,.7)',color:'#fff',padding:'10px 16px',borderRadius:999,fontWeight:900,whiteSpace:'nowrap'}}>
         🔇 Muted - tap Sound ON
       </div>}
-    <button onClick={enableAudio} style={{position:'absolute',bottom:16,right:12,background:'#FF1744',color:'#fff',border:0,padding:'12px 16px',borderRadius:999,fontWeight:900,zIndex:5}}>{muted?'🔊 Sound ON':'🔊 Sound is ON'}</button></div> : <div className='card'><p>No live video yet. Upload in /admin</p></div>}
+    <div className='live-products'><div className='live-scroll'>
+        {products.map(p=>{
+          const off=p.compare_price?Math.round((1-p.price/p.compare_price)*100):0;
+          return <div className='live-card' key={p.id}>
+            {p.image_url ? <img src={p.image_url} alt={p.name}/> : <div style={{height:86,display:'grid',placeItems:'center',background:'#EEF5FF',borderRadius:10}}>🫐</div>}
+            <h4>{p.name}</h4>
+            <p>{p.description||(p.capsules+' Capsules')}</p>
+            <div className='live-stars'>★★★★★ (4.9)</div>
+            <span className='live-price'>₱{p.price}</span>
+            {p.compare_price ? <><span className='live-compare'>₱{p.compare_price}</span><span className='live-off'>{off}% OFF</span></> : null}
+            <button className='live-buy' onClick={()=>buy(p)}>BUY</button>
+          </div>
+        })}
+      </div></div>
+      <button onClick={enableAudio} style={{position:'absolute',bottom:245,right:12,background:'#FF1744',color:'#fff',border:0,padding:'12px 16px',borderRadius:999,fontWeight:900,zIndex:5}}>{muted?'🔊 Sound ON':'🔊 Sound is ON'}</button></div> : <div className='card'><p>No live video yet. Upload in /admin</p></div>}
     <div style={{display:'flex',gap:8,justifyContent:'center',marginTop:12}}>
       {videos.map((v,i)=><button key={v.id} onClick={()=>setIndex(i)}
         style={{width:14,height:14,borderRadius:'50%',border:0,background:i===index?'#FF1744':'#ccc'}}/>)}
@@ -46,6 +64,7 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 
 
