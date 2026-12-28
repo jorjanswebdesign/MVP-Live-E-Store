@@ -12,13 +12,9 @@ export default function Live(){
         .order('created_at',{ascending:false}).limit(3);
       data=r.data;
     }
-    setVideos(data||[]);
+    setVideos([...(data||[])].sort(()=>Math.random()-0.5));
   })()},[]);
-  useEffect(()=>{
-    window.addEventListener('pointerdown',enableAudio);
-    window.addEventListener('touchstart',enableAudio);
-    return ()=>{window.removeEventListener('pointerdown',enableAudio);window.removeEventListener('touchstart',enableAudio)};
-  },[]);
+  
   useEffect(()=>{
     const v=ref.current; if(!v)return;
     v.muted=mutedRef.current; v.volume=1;
@@ -37,7 +33,7 @@ export default function Live(){
         {index+1} / {videos.length}
       </span>
       {muted && <div style={{position:'absolute',bottom:64,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,.7)',color:'#fff',padding:'10px 16px',borderRadius:999,fontWeight:900,whiteSpace:'nowrap'}}>
-        🔊 Tap anywhere for sound
+        🔇 Muted - tap Sound ON
       </div>}
     <button onClick={enableAudio} style={{position:'absolute',bottom:16,right:12,background:'#FF1744',color:'#fff',border:0,padding:'12px 16px',borderRadius:999,fontWeight:900,zIndex:5}}>{muted?'🔊 Sound ON':'🔊 Sound is ON'}</button></div> : <div className='card'><p>No live video yet. Upload in /admin</p></div>}
     <div style={{display:'flex',gap:8,justifyContent:'center',marginTop:12}}>
@@ -50,4 +46,5 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
