@@ -38,3 +38,4 @@ insert into public.mvp_products(name,slug,price,compare_price,capsules,descripti
 ('Eyeberry Gold with Lutein','eyeberry-60',1600,2100,60,'60 Capsules - Best Value'),
 ('Eyeberry Gold Family Pack','eyeberry-90',2100,2520,90,'90 Capsules')
 on conflict(slug) do nothing;
+-- mvp_live_videos + bucket mvp-live-videos: see SQL run in Supabase
