@@ -77,3 +77,7 @@ body{background:#fff;color:#071A4A}
 .admin-bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#071A4A;display:flex;justify-content:space-around;padding:10px 4px;z-index:30}
 .admin-bottom a{color:#fff;text-decoration:none;text-align:center;font-size:12px;font-weight:800}
 .admin-wrap{padding-bottom:96px}
+
+/* LOGO SWAP ANIMATION */
+.logo-swap{height:92px;width:auto;object-fit:contain;animation:logoFade .8s ease}
+@keyframes logoFade{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}

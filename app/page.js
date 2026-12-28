@@ -3,8 +3,8 @@ import {useEffect,useState} from 'react';
 import {supabase,PRODUCTS} from '../lib/supabase';
 export default function Home(){
   const [cart,setCart]=useState([]); const [user,setUser]=useState(null);
-  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null); const [preview,setPreview]=useState(false);
-  useEffect(()=>{ setPreview(new URLSearchParams(location.search).get('admin_preview')==='1');
+  const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null); const [preview,setPreview]=useState(false); const [logo,setLogo]=useState(0); const LOGOS=['https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-.png?raw=true'];
+  useEffect(()=>{const t=setInterval(()=>setLogo(v=>(v+1)%2),8000);return ()=>clearInterval(t)},[]); useEffect(()=>{ setPreview(new URLSearchParams(location.search).get('admin_preview')==='1');
     supabase.auth.getUser().then(({data})=>setUser(data.user));
     supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)});
     supabase.from('mvp_live_videos').select('*').eq('is_active',true).limit(1).maybeSingle().then(({data})=>setLive(data));
@@ -26,7 +26,7 @@ export default function Home(){
     </div>}
     <header className='p-top'>
       <a href='/profile' className='p-icon' style={{textDecoration:'none'}}>☰</a>
-      <img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true' alt='Eyeberry Gold' style={{height:92,width:'auto',objectFit:'contain'}}/>
+      <img key={logo} className='logo-swap' src={LOGOS[logo]} alt='Eyeberry Gold'/>
       <button className='p-icon' onClick={checkout}>🛒{cart.length>0 && <span className='p-badge'>{cart.length}</span>}</button>
     </header>
     <main className='p-wrap'>
@@ -78,6 +78,7 @@ export default function Home(){
     </nav>}
   </div>
 }
+
 
 
 
