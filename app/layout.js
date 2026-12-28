@@ -1,3 +1,4 @@
-import './globals.css'
+﻿import './globals.css'
 export const metadata={title:'Eyeberry Gold',description:'Klaro ang Paningin'}
+export const viewport={width:'device-width',initialScale:1,maximumScale:1}
 export default function RootLayout({children}){return <html lang='en'><body>{children}</body></html>}

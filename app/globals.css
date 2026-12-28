@@ -14,3 +14,13 @@ body{font-size:var(--fs)} .wrap{max-width:480px;margin:auto;padding:16px 16px 90
 .card{background:var(--card);border:2px solid #DCE8FF;border-radius:var(--radius);padding:14px}.price{font-size:24px;font-weight:900}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:12px;z-index:10}
 .bottom a{color:var(--text);text-decoration:none;font-weight:700;text-align:center}input,select{width:100%;padding:15px;margin:8px 0;border:2px solid #ccc;border-radius:12px;font-size:1em}
+
+/* MOBILE CSS ONLY */
+html{background:#071A4A}
+body{max-width:480px;margin:0 auto;min-height:100dvh;overflow-x:hidden;box-shadow:0 0 40px rgba(0,0,0,.35);position:relative}
+.wrap{width:100%;max-width:480px}
+.header{max-width:480px;margin:0 auto;width:100%}
+img,video{max-width:100%}
+input,select,textarea,button{font-size:16px}
+textarea{width:100%;padding:15px;margin:8px 0;border:2px solid #ccc;border-radius:12px;font-family:inherit}
+@media(min-width:481px){body{border-left:1px solid #DCE8FF;border-right:1px solid #DCE8FF}}
