@@ -152,3 +152,15 @@ body{background:#fff;color:#071A4A}
 .live-compare{font-size:10px}
 .live-off{font-size:9px;padding:1px 4px}
 .live-buy{padding:7px;margin-top:5px;font-size:13px}
+
+/* LIVE CARD BALANCE */
+.live-products{bottom:8px;max-height:200px}
+.live-card{max-height:194px;padding:9px}
+.live-card img{height:74px;object-fit:contain}
+.live-card h4{font-size:13px;margin:6px 0 2px}
+.live-card p{font-size:11px}
+.live-stars{font-size:11px;margin:3px 0}
+.live-price{font-size:16px;white-space:nowrap}
+.live-compare{display:none}
+.live-off{font-size:9px;white-space:nowrap}
+.live-buy{padding:9px;margin-top:7px;font-size:14px}
