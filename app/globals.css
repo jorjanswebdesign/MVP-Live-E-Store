@@ -81,3 +81,18 @@ body{background:#fff;color:#071A4A}
 /* LOGO SWAP ANIMATION */
 .logo-swap{height:92px;width:auto;object-fit:contain;animation:logoFade .8s ease}
 @keyframes logoFade{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+
+/* PREMIUM BENEFIT ICONS */
+.p-benefits{gap:10px}
+.p-benefits div{font-weight:800;color:#071A4A;font-size:13px;line-height:1.15}
+.p-benefits div span{
+  width:68px;height:68px;font-size:32px;
+  background:radial-gradient(circle at 30% 25%,#FFF8DC,#FFD54F 38%,#D4AF37 72%,#9C7C1E);
+  border:2px solid #FFF3C4;
+  box-shadow:0 8px 20px rgba(212,175,55,.45),inset 0 2px 6px rgba(255,255,255,.9),inset 0 -6px 12px rgba(124,92,0,.35);
+  position:relative;
+}
+.p-benefits div span::after{
+  content:'';position:absolute;inset:5px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.75);pointer-events:none;
+}
