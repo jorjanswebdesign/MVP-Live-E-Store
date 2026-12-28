@@ -43,8 +43,10 @@ export default function Home(){
       <p className='p-desc'>Para sa mas malinaw na paningin araw-araw.</p>
       <a className='p-shop' href='#shop'>Shop Now ›</a>
       <section className='p-benefits'>
-        <div><span>👁</span>For Eye Health</div><div><span>🍃</span>With Lutein</div>
-        <div><span>🫐</span>Bilberry</div><div><span>🌿</span>Eyebright</div>
+        <div><span><img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/eye-health-premium-icon.png?raw=true' alt='For Eye Health'/></span>For Eye Health</div>
+        <div><span><img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/lutein-premium-icon.png?raw=true' alt='With Lutein'/></span>With Lutein</div>
+        <div><span><img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/bilberry-premium-icon.png?raw=true' alt='Bilberry'/></span>Bilberry</div>
+        <div><span><img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/eyebright-premium-icon.png?raw=true' alt='Eyebright'/></span>Eyebright</div>
       </section>
       <div className='p-head' id='shop'><h2>Best Sellers</h2><a href='#shop'>See All ›</a></div>
       <section className='p-grid'>
@@ -78,6 +80,7 @@ export default function Home(){
     </nav>}
   </div>
 }
+
 
 
 
