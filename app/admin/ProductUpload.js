@@ -5,7 +5,7 @@ export default function ProductUpload(){
   const [gallery,setGallery]=useState([]);
   const [picker,setPicker]=useState(null);
   const [msg,setMsg]=useState('');
-  const [form,setForm]=useState({name:'',slug:'',price:'',compare_price:'',capsules:'',description:''});
+  const [form,setForm]=useState({name:'',slug:'',price:'',compare_price:'',capsules:'',description:'',image_url:''});
   async function load(){
     const r=await fetch('/api/admin/products'); const d=await r.json(); setProducts(d.products||[]);
     const g=await fetch('/api/admin/gallery'); const gd=await g.json(); setGallery(gd.gallery||[]);
@@ -64,6 +64,19 @@ export default function ProductUpload(){
     {['name','slug','price','compare_price','capsules','description'].map(k=>
       <input key={k} className='admin-input' placeholder={k} value={form[k]}
         onChange={e=>setForm({...form,[k]:e.target.value})}/>)}
+    <div className='upload-box'>
+      <b>New Product Image from Gallery</b>
+      {form.image_url && <img src={form.image_url} style={{width:'100%',height:160,objectFit:'cover',borderRadius:14,marginTop:10}}/>}
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8,marginTop:12}}>
+        {gallery.filter(g=>g.is_active).map(g=>
+          <img key={g.id} src={g.image_url} onClick={()=>setForm({...form,image_url:g.image_url})}
+            style={{width:'100%',height:90,objectFit:'cover',borderRadius:12,cursor:'pointer',
+              border:form.image_url===g.image_url?'4px solid #1456D9':'2px solid #DCE8FF'}}/>
+        )}
+      </div>
+      {!gallery.length && <p>No gallery images yet. Upload in Gallery tab first.</p>}
+    </div>
     <button className='admin-btn' onClick={()=>api({...form,action:'create'})}>+ Add Product</button>
   </section>
 }
+
