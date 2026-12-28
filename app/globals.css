@@ -164,3 +164,15 @@ body{background:#fff;color:#071A4A}
 .live-compare{display:none}
 .live-off{font-size:9px;white-space:nowrap}
 .live-buy{padding:9px;margin-top:7px;font-size:14px}
+
+/* LIVE 2 PRODUCTS - AUTO SLIDE */
+.live-products{bottom:8px;max-height:226px}
+.live-scroll{gap:10px;padding:2px 30px 6px}
+.live-card{flex:0 0 calc((100% - 70px) / 2);max-height:218px;padding:10px}
+.live-card img{height:92px}
+.live-card h4{font-size:14px}
+.live-card p{font-size:12px}
+.live-stars{font-size:12px}
+.live-price{font-size:18px}
+.live-off{font-size:10px}
+.live-buy{padding:10px;font-size:15px}

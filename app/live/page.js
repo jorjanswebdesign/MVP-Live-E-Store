@@ -3,7 +3,16 @@ import {useEffect,useRef,useState} from 'react';
 import {supabase} from '../../lib/supabase';
 export default function Live(){
   const [videos,setVideos]=useState([]); const [products,setProducts]=useState([]); const [index,setIndex]=useState(0);
-  const [muted,setMuted]=useState(true); const mutedRef=useRef(true); const ref=useRef(null); function enableAudio(){mutedRef.current=false;setMuted(false);const v=ref.current;if(v){v.muted=false;v.volume=1;v.play().catch(()=>{});}}
+  const [muted,setMuted]=useState(true); const mutedRef=useRef(true); const ref=useRef(null); useEffect(()=>{
+    const t=setInterval(()=>{
+      const el=scrollRef.current; if(!el)return;
+      const max=el.scrollWidth-el.clientWidth;
+      if(el.scrollLeft>=max-10){el.scrollTo({left:0,behavior:'smooth'});}
+      else{el.scrollBy({left:el.clientWidth-40,behavior:'smooth'});}
+    },5000);
+    return ()=>clearInterval(t);
+  },[products]);
+  function enableAudio(){mutedRef.current=false;setMuted(false);const v=ref.current;if(v){v.muted=false;v.volume=1;v.play().catch(()=>{});}}
   useEffect(()=>{(async()=>{
     let {data}=await supabase.from('mvp_live_videos').select('*')
       .eq('is_active',true).order('created_at',{ascending:true}).limit(10);
@@ -64,6 +73,7 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 
 
