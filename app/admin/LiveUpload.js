@@ -56,10 +56,11 @@ export default function LiveUpload(){
     <p>{msg}</p>
     {videos.map(v=><div key={v.id} style={{marginTop:16}}>
       {v.is_active && <span className='active-tag'>● ACTIVE LIVE</span>}
-      <h3>{v.title}</h3>
+      <h3>{v.title}</h3><button className='admin-btn' style={{marginBottom:10}} onClick={async()=>{await fetch('/api/admin/live',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'toggle',id:v.id,is_active:!v.is_active})});load();}}>{v.is_active?'Remove from 3-Video Loop':'Add to 3-Video Loop'}</button>
       <div style={{position:'relative'}}><video className='admin-video' src={v.video_url} autoPlay muted loop playsInline controls preload='auto'/><span style={{position:'absolute',top:10,left:10,background:'#FF1744',color:'#fff',padding:'5px 12px',borderRadius:999,fontWeight:900}}>● LIVE</span></div>
     </div>)}
   </section>
 }
+
 
 
