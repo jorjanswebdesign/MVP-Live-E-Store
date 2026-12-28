@@ -50,7 +50,7 @@ export default function Live(){
       {muted && <div style={{position:'absolute',bottom:64,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,.7)',color:'#fff',padding:'10px 16px',borderRadius:999,fontWeight:900,whiteSpace:'nowrap'}}>
         🔇 Muted - tap Sound ON
       </div>}
-    <div className={catching?'live-basket catch':'live-basket'}>🧺{basket>0 && <span className='live-basket-count'>{basket}</span>}</div>
+    <div className={catching?'live-basket catch':'live-basket'}><img src='https://github.com/jorjanswebdesign/playstore-icon/blob/main/yellow.png?raw=true' alt='Basket'/>{basket>0 && <span className='live-basket-count'>{basket}</span>}</div>
       {flying!==null && (flying
         ? <img className='flying-product' src={flying} alt=''/>
         : <div className='flying-product' style={{display:'grid',placeItems:'center',fontSize:52}}>🫐</div>)}
@@ -79,6 +79,7 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 
 
