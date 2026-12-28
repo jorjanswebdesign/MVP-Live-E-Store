@@ -136,3 +136,19 @@ body{background:#fff;color:#071A4A}
 .live-products{
   background:linear-gradient(transparent,rgba(0,0,0,.18));
 }
+
+/* LIVE 3 PRODUCTS 1 SCREEN - SHORT CARDS */
+.live-products{bottom:8px;max-height:172px}
+.live-scroll{gap:8px;padding:2px 28px 6px;overflow-x:auto}
+.live-card{
+  flex:0 0 calc((100% - 72px) / 3);
+  max-height:164px;overflow:hidden;padding:7px;border-radius:14px;
+}
+.live-card img{height:52px}
+.live-card h4{font-size:12px;margin:5px 0 1px}
+.live-card p{font-size:10px}
+.live-stars{font-size:10px;margin:2px 0}
+.live-price{font-size:15px}
+.live-compare{font-size:10px}
+.live-off{font-size:9px;padding:1px 4px}
+.live-buy{padding:7px;margin-top:5px;font-size:13px}
