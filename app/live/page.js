@@ -55,7 +55,7 @@ export default function Live(){
             {p.image_url ? <img src={p.image_url} alt={p.name}/> : <div style={{height:86,display:'grid',placeItems:'center',background:'#EEF5FF',borderRadius:10}}>🫐</div>}
             <h4>{p.name}</h4>
             <p>{p.description||(p.capsules+' Capsules')}</p>
-            <div className='live-stars'>★★★★★ (4.9)</div>
+            
             <span className='live-price'>₱{p.price}</span>
             {p.compare_price ? <><span className='live-compare'>₱{p.compare_price}</span><span className='live-off'>{off}% OFF</span></> : null}
             <button className='live-buy' onClick={()=>buy(p)}>BUY</button>
@@ -73,6 +73,7 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 
 

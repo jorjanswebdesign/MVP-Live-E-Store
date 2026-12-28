@@ -176,3 +176,7 @@ body{background:#fff;color:#071A4A}
 .live-price{font-size:18px}
 .live-off{font-size:10px}
 .live-buy{padding:10px;font-size:15px}
+
+/* LIVE NO STARS - MORE ROOM FOR BUY */
+.live-card img{height:102px}
+.live-buy{margin-top:10px;padding:12px}
