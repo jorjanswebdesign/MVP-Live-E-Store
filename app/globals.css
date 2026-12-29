@@ -270,3 +270,24 @@ body{background:#fff;color:#071A4A}
   0%,55%{left:-80%}
   85%,100%{left:130%}
 }
+
+/* LOGIN POPUP */
+.login-pop-bg{
+  position:fixed;inset:0;z-index:99;background:rgba(7,26,74,.55);
+  backdrop-filter:blur(4px);display:grid;place-items:center;padding:22px;
+}
+.login-pop{
+  background:#fff;border-radius:22px;padding:28px 22px;text-align:center;
+  max-width:340px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes popIn{0%{opacity:0;transform:scale(.8) translateY(24px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.login-pop h3{margin:10px 0 6px;color:#071A4A;font-size:21px}
+.login-pop p{margin:0 0 18px;color:#555}
+.login-pop a{
+  display:block;background:#fff;border:2px solid #DCE8FF;border-radius:999px;
+  padding:13px;font-weight:900;color:#071A4A;text-decoration:none;
+}
+.login-pop button{
+  margin-top:12px;background:none;border:0;color:#888;font-weight:700;cursor:pointer;
+}

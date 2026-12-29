@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {supabase} from '../../lib/supabase';
 export default function Live(){
   const [videos,setVideos]=useState([]); const [products,setProducts]=useState([]); const [index,setIndex]=useState(0);
-  const [muted,setMuted]=useState(true); const [basket,setBasket]=useState(0); const [flying,setFlying]=useState(null); const [catching,setCatching]=useState(false); const mutedRef=useRef(true); const ref=useRef(null); useEffect(()=>{
+  const [muted,setMuted]=useState(true); const [showLogin,setShowLogin]=useState(false); const [basket,setBasket]=useState(0); const [flying,setFlying]=useState(null); const [catching,setCatching]=useState(false); const mutedRef=useRef(true); const ref=useRef(null); useEffect(()=>{
     const t=setInterval(()=>{
       const el=scrollRef.current; if(!el)return;
       const max=el.scrollWidth-el.clientWidth;
@@ -30,7 +30,7 @@ export default function Live(){
     v.play().catch(()=>{});
   },[index,videos]);
   const current=videos[index];
-  async function buy(p){
+  async function buy(p){ const {data:u}=await supabase.auth.getUser(); if(!u.user){setShowLogin(true);return;}
     setFlying(p.image_url||'');
     setTimeout(()=>{setCatching(true);setBasket(b=>b+1);},720);
     setTimeout(()=>{setFlying(null);setCatching(false);},900);
@@ -80,12 +80,21 @@ export default function Live(){
       {videos.map((v,i)=><button key={v.id} onClick={()=>setIndex(i)}
         style={{width:14,height:14,borderRadius:'50%',border:0,background:i===index?'#FF1744':'#ccc'}}/>)}
     </div>
-    <nav className='bottom'>
+    {showLogin && <div className='login-pop-bg' onClick={()=>setShowLogin(false)}>
+        <div className='login-pop' onClick={e=>e.stopPropagation()}>
+          <div style={{fontSize:44}}>🛒</div>
+          <h3>Login first via Google</h3>
+          <p>Please login to place your order.</p>
+          <a href='/login'>Continue with Google</a>
+          <button onClick={()=>setShowLogin(false)}>Later</button>
+        </div>
+      </div>}    <nav className='bottom'>
       <a href='/'>🏠<br/>Home</a><a href='/#shop'>🛍️<br/>Shop</a>
       <a href='/live'>📡<br/>Live Selling</a><a href='/profile'>👤<br/>Account</a>
     </nav>
   </main>
 }
+
 
 
 
