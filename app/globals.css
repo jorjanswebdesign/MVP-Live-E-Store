@@ -232,3 +232,41 @@ body{background:#fff;color:#071A4A}
   55%{transform:translate(-120%,-320px) scale(.7) rotate(-18deg);opacity:1}
   100%{transform:translate(-175%,-520px) scale(.22) rotate(-35deg);opacity:0}
 }
+
+/* HOME PRODUCT CARD ANIMATION */
+.p-card{
+  animation:cardIn .7s ease both;
+  transition:transform .25s ease,box-shadow .25s ease;
+  position:relative;overflow:hidden;
+}
+.p-card:nth-child(1){animation-delay:.05s}
+.p-card:nth-child(2){animation-delay:.18s}
+.p-card:nth-child(3){animation-delay:.31s}
+.p-card:nth-child(4){animation-delay:.44s}
+.p-card:nth-child(5){animation-delay:.57s}
+.p-card:nth-child(6){animation-delay:.70s}
+@keyframes cardIn{
+  0%{opacity:0;transform:translateY(34px) scale(.96)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.p-card:active{transform:scale(.97)}
+.p-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(7,26,74,.18)}
+.p-card img{animation:floatImg 3.2s ease-in-out infinite}
+.p-card:nth-child(2) img{animation-delay:.5s}
+.p-card:nth-child(3) img{animation-delay:1s}
+@keyframes floatImg{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+.p-card::after{
+  content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:shineSweep 3.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.p-card:nth-child(2)::after{animation-delay:1.2s}
+.p-card:nth-child(3)::after{animation-delay:2.4s}
+@keyframes shineSweep{
+  0%,55%{left:-80%}
+  85%,100%{left:130%}
+}
