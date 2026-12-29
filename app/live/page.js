@@ -53,6 +53,7 @@ export default function Live(){
         onEnded={()=>setIndex((index+1)%videos.length)}
         style={{width:'100%',aspectRatio:'9/16',objectFit:'cover',borderRadius:16,background:'#000'}}/>
       <span style={{position:'absolute',top:12,left:12,background:'#FF1744',color:'#fff',padding:'6px 14px',borderRadius:999,fontWeight:900}}>● LIVE</span>
+      {muted && <button onClick={enableAudio} style={{position:'absolute',right:12,top:12,background:'#FF1744',color:'#fff',border:0,padding:'11px 16px',borderRadius:999,fontWeight:900,zIndex:7,cursor:'pointer'}}>🔊 Sound ON</button>}
       
       {muted && <div style={{position:'absolute',bottom:64,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,.7)',color:'#fff',padding:'10px 16px',borderRadius:999,fontWeight:900,whiteSpace:'nowrap'}}>
         🔇 Muted - tap Sound ON
@@ -75,7 +76,7 @@ export default function Live(){
           </div>
         })}
       </div></div>
-      <button onClick={enableAudio} style={{position:'absolute',bottom:245,right:12,background:'#FF1744',color:'#fff',border:0,padding:'12px 16px',borderRadius:999,fontWeight:900,zIndex:5}}>{muted?'🔊 Sound ON':'🔊 Sound is ON'}</button></div> : <div className='card'><p>No live video yet. Upload in /admin</p></div>}
+      </div> : <div className='card'><p>No live video yet. Upload in /admin</p></div>}
     <div style={{display:'flex',gap:8,justifyContent:'center',marginTop:12}}>
       {videos.map((v,i)=><button key={v.id} onClick={()=>setIndex(i)}
         style={{width:14,height:14,borderRadius:'50%',border:0,background:i===index?'#FF1744':'#ccc'}}/>)}
@@ -94,6 +95,7 @@ export default function Live(){
     </nav>
   </main>
 }
+
 
 
 
