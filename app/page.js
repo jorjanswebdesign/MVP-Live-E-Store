@@ -6,7 +6,7 @@ export default function Home(){
   const [products,setProducts]=useState(PRODUCTS); const [live,setLive]=useState(null); const [videos,setVideos]=useState([]); const [vIndex,setVIndex]=useState(0); const [preview,setPreview]=useState(false); const [logo,setLogo]=useState(0); const [sound,setSound]=useState(false); const [showLogin,setShowLogin]=useState(false); const liveRef=useRef(null); const LOGOS=['https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-gold.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/final-.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/Kidney-care%20(1).png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/Vertigon-logo.png?raw=true','https://github.com/jorjanswebdesign/playstore-icon/blob/main/Yiling-box.png?raw=true'];
   useEffect(()=>{if(videos.length)setLive(videos[vIndex%videos.length])},[vIndex,videos]); useEffect(()=>{const v=liveRef.current;if(v){v.muted=!sound;v.volume=1;v.play().catch(()=>{});}},[live,sound]); useEffect(()=>{const t=setInterval(()=>setLogo(v=>(v+1)%5),8000);return ()=>clearInterval(t)},[]); useEffect(()=>{ setPreview(new URLSearchParams(location.search).get('admin_preview')==='1');
     
-    supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)});
+    supabase.auth.getUser().then(({data})=>setUser(data.user)); supabase.from('mvp_products').select('*').eq('is_active',true).then(({data})=>{if(data?.length)setProducts(data)});
     supabase.from('mvp_live_videos').select('*').eq('is_active',true).limit(10).then(({data})=>{const s=[...(data||[])].sort(()=>Math.random()-0.5);setVideos(s);setLive(s[0]||null)});
   },[]);
   const total=cart.reduce((s,i)=>s+Number(i.price||0),0);
@@ -31,7 +31,7 @@ export default function Home(){
     <main className='p-wrap'>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
         <b>Hi, Ka-Eyeberry! 👋</b>
-        <span>Guest Checkout • COD</span>
+        {user ? <a href='/profile'>👤 {user.user_metadata?.phone||'My Account'}</a> : <a href='/login'>📱 Login / Sign Up</a>}
       </div>
       <section className='p-live' style={{marginTop:12}}>
         {live ? <><video key={live.id} ref={liveRef} src={live.video_url} autoPlay muted playsInline onEnded={()=>setVIndex(i=>i+1)} style={{width:'100%',height:'100%',objectFit:'cover'}}/><button onClick={()=>{const v=liveRef.current;if(v){v.muted=sound;v.volume=1;v.play().catch(()=>{});}setSound(!sound);}} style={{position:'absolute',bottom:12,right:12,background:'#FF1744',color:'#fff',border:0,padding:'10px 14px',borderRadius:999,fontWeight:900,zIndex:5}}>{sound?'🔊 Sound is ON':'🔇 Sound ON'}</button></> : <div className='p-live-empty'>🫐 Eyeberry GOLD</div>}

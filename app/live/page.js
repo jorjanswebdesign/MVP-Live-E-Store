@@ -34,8 +34,8 @@ export default function Live(){
     setFlying(p.image_url||'');
     setTimeout(()=>{setCatching(true);setBasket(b=>b+1);},720);
     setTimeout(()=>{setFlying(null);setCatching(false);},900);
-    await supabase.from('mvp_orders').insert({
-      user_id:null,items:[p],total:p.price,payment_method:'COD'});
+    const {data:u}=await supabase.auth.getUser(); await supabase.from('mvp_orders').insert({
+      user_id:u.user?.id||null,phone:u.user?.user_metadata?.phone||null,items:[p],total:p.price,payment_method:'COD'});
   }
   return <main className='wrap'>
     <div style={{display:'flex',alignItems:'center',gap:10,padding:'6px 4px 12px'}}>
