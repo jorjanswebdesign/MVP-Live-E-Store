@@ -11,7 +11,7 @@ export default function Home(){
   },[]);
   const total=cart.reduce((s,i)=>s+Number(i.price||0),0);
   async function checkout(){
-    if(!cart.length)return alert('Add to basket muna');
+    if(!user){location.href='/login';return;} if(!cart.length)return alert('Add to basket muna');
     const {error}=await supabase.from('mvp_orders').insert({user_id:user?.id||null,items:cart,total,payment_method:'COD'});
     alert(error?error.message:'Order placed! COD Total ₱'+total); if(!error)setCart([]);
   }

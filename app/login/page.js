@@ -29,6 +29,5 @@ export default function Login(){
       <button type='button' onClick={()=>{setMode(mode==='signup'?'login':'signup');setMsg('');}} style={{background:'none',border:0,color:'#071A4A',fontWeight:800}}>
         {mode==='signup'?'Already have account? Login':'New customer? Create Account'}
       </button>
-      <a href='/' style={{textAlign:'center'}}>Continue as Guest</a>
     </form><nav className='bottom'><a href='/'>🏠<br/>Home</a><a href='/#shop'>🛍<br/>Shop</a><a href='/live'>📡<br/>Live Selling</a><a href='/profile'>👤<br/>Account</a></nav></main>
 }

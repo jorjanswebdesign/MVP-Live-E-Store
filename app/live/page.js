@@ -30,12 +30,12 @@ export default function Live(){
     v.play().catch(()=>{});
   },[index,videos]);
   const current=videos[index];
-  async function buy(p){
+  async function buy(p){ const {data:u}=await supabase.auth.getUser(); if(!u.user){location.href='/login';return;}
     setFlying(p.image_url||'');
     setTimeout(()=>{setCatching(true);setBasket(b=>b+1);},720);
     setTimeout(()=>{setFlying(null);setCatching(false);},900);
-    const {data:u}=await supabase.auth.getUser(); await supabase.from('mvp_orders').insert({
-      user_id:u.user?.id||null,phone:u.user?.user_metadata?.phone||null,items:[p],total:p.price,payment_method:'COD'});
+    await supabase.from('mvp_orders').insert({
+      user_id:u.user.id,phone:u.user.user_metadata?.phone||null,items:[p],total:p.price,payment_method:'COD'});
   }
   return <main className='wrap'>
     <div style={{display:'flex',alignItems:'center',gap:10,padding:'6px 4px 12px'}}>
